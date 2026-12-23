@@ -1,0 +1,88 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Davi Aguiar — Orbit</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080c10;color:#f3f6f6;font:16px Arial,sans-serif;--m:#81ffce;--b:#273138}main{width:min(1160px,89%);margin:auto}nav,footer,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px}nav,footer{height:86px;border-bottom:1px solid var(--b)}a,button{color:inherit;text-decoration:none;cursor:pointer;transition:.25s}button,.btn,select{border:1px solid var(--b);background:#0e151b;color:white;padding:13px 19px;border-radius:30px;font:600 14px Arial}button:hover,a:hover,select:hover{color:var(--m);border-color:var(--m)}.brand{font-size:20px;letter-spacing:-1px;font-weight:bold;display:flex;align-items:center;gap:12px}.logo{width:32px;height:32px;border:2px solid var(--m);border-radius:50%;position:relative;transform:rotate(-35deg)}.logo:after{content:'';position:absolute;inset:8px -8px;border:2px solid var(--m);border-radius:50%}.small,small{font:12px monospace;letter-spacing:1.4px;color:var(--m);text-transform:uppercase}.hero{position:relative;display:flex;align-items:center;min-height:clamp(550px,72vh,760px);isolation:isolate}.intro{pointer-events:none;animation:enter .9s both}.intro a{pointer-events:auto}.art{position:absolute;right:-5%;width:60%;height:100%;z-index:-1;background:radial-gradient(ellipse,#10353477,transparent 67%)}canvas{width:100%;height:100%;cursor:grab;touch-action:pan-y}.art .bar{position:absolute;bottom:6%;right:10%;color:#97aaa9;font:11px monospace;letter-spacing:1px}.art button{padding:8px;width:36px;height:36px}h1{font-size:clamp(90px,9.7vw,144px);line-height:.86;letter-spacing:-.085em;margin:34px 0}i{color:var(--m);font-style:normal}p{color:#abb8c1;max-width:405px;line-height:1.6;font-size:18px}.actions{display:flex;gap:12px;margin-top:32px}.primary{color:#061711;background:var(--m);padding:16px 24px;border-radius:30px;font-weight:bold}.primary:hover{background:white;color:black;transform:translateY(-3px)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--m);margin-right:10px;animation:pulse 2s infinite}section{padding:44px 0;border-top:1px solid var(--b)}h2{font-size:clamp(34px,4vw,54px);letter-spacing:-.06em;margin:12px 0}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:15px;margin-top:25px}.card{display:flex;flex-direction:column;gap:20px;background:linear-gradient(135deg,#121c23,#0c1116);border:1px solid var(--b);border-radius:19px;padding:25px;animation:enter .55s both;overflow-wrap:anywhere}.card:hover{transform:translateY(-4px);background:#132426}.card strong{font-size:25px;letter-spacing:-1px}.card p{margin:0;font-size:16px;flex:1}.card span,footer,#status{font:13px monospace;color:#9fadb8}#status{line-height:1.6}footer{border-top:1px solid var(--b);border-bottom:none}dialog{background:#10191f;color:white;border:1px solid #38514e;border-radius:20px;width:min(420px,92%);padding:28px}dialog::backdrop{background:#020509cc}input{width:100%;padding:15px;background:#080c10;border:1px solid #536561;border-radius:10px;color:white;font-size:17px;margin:12px 0 22px}dialog p{font-size:15px}@keyframes enter{from{opacity:0;translate:0 20px}}@keyframes pulse{50%{box-shadow:0 0 15px var(--m)}}
+@media(max-width:760px){nav{height:72px}.hero{display:block;padding-top:48px}.art{position:relative;width:110%;right:5%;height:92vw}.art .bar{bottom:1%}h1{font-size:23vw;margin:24px 0}p{font-size:16px}.row{gap:8px}nav button,nav .btn{padding:11px 13px}.primary{padding:15px;font-size:14px}section .bar{flex-wrap:wrap}section{margin-top:22px}.brand{font-size:17px}.logo{width:26px;height:26px}.small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+<main><nav><a class="brand" href="#"><b class="logo"></b>Orbit</a><div class="row"><button id="lang">EN</button><button id="connect" data-t="Conectar GitHub|Connect GitHub"></button></div></nav>
+<div class="hero"><div class="intro"><div class="small"><b class="dot"></b><span data-t="Desenvolvedor independente · BR|Independent developer · BR"></span></div>
+<h1>Davi<br>Aguiar<i>.</i></h1><p data-t="Crio ferramentas para pequenos negócios, do primeiro contato no WhatsApp ao pedido na cozinha.|I build tools for small businesses, from the first WhatsApp message to the order in the kitchen."></p>
+<div class="actions"><a class="primary" href="#projects" data-t="Explorar projetos ↓|Explore projects ↓"></a><a class="btn" href="https://github.com/aguiarsaas" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+<div class="art"><canvas aria-hidden="true"></canvas><div class="bar"><span id="hint"></span><button id="motion"></button></div></div></div>
+<section id="projects"><small id="account"></small><div class="bar"><h2 data-t="Projetos públicos|Public projects"></h2><select id="sort" aria-label="Order"><option data-t="Recentes|Latest"></option><option data-t="Mais estrelas|Most stars"></option><option>A–Z</option></select></div><div id="status" role="status"></div><div id="grid"></div></section>
+<footer><span>© Davi Aguiar</span><a href="#" data-t="Voltar ao topo ↑|Back to top ↑"></a></footer></main>
+<dialog><form><div class="bar"><strong>GitHub</strong><button type="button" id="close" aria-label="Close">×</button></div><p data-t="Digite um usuário para explorar seus repositórios públicos nesta página. Sem login ou token. O portfólio de Davi permanece igual.|Enter a username to explore public repositories here. No login or token. Davi’s portfolio stays unchanged."></p><label for="user" data-t="Usuário do GitHub|GitHub username"></label><input id="user" required maxlength="39" pattern="[a-zA-Z0-9][a-zA-Z0-9\-]{0,38}" value="aguiarsaas"><div class="row"><button type="button" id="reset">Davi</button><button class="primary" data-t="Carregar perfil ↗|Load profile ↗"></button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s), c=$('canvas'),ctx=c.getContext('2d'),pi=Math.PI,{sin,cos}=Math
+let en=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,offset=0,drag=null,last=0
+const tr=(a,b)=>en?b:a
+function controls(){
+ $('#motion').textContent=playing?'Ⅱ':'▶'
+ $('#motion').ariaLabel=playing?tr('Pausar','Pause'):tr('Animar','Play')
+}
+function draw(){
+ let w=c.width,h=c.height,k=Math.min(w,h)*.137,a=t*.23+offset
+ ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2,h/2);ctx.scale(k,k)
+ ctx.globalCompositeOperation='lighter'
+ for(let j=0;j<42;j++){
+ ctx.fillStyle=j%9===0?'#bdffeec9':j<21?'#26edb875':'#429cff68'
+ let v=j*pi/21+t*.36
+ for(let i=0;i<300;i++){
+ let u=i*pi/150+t*.09,r=2+.78*cos(3*u+a)+.42*cos(v+5*u)
+ let x=r*cos(2*u),y=r*sin(2*u),z=.93*sin(3*u+a)+.42*sin(v+5*u)
+ let Y=y*.8-z*.6,Z=y*.6+z*.8,f=1+Z*.077,d=(j%9===0?.019:.012)*f*f
+ ctx.fillRect((x*.94-Y*.342)*f,(Y*.94+x*.342)*f,d,d)
+ }}
+ ctx.restore()
+}
+new ResizeObserver(()=>{let d=Math.min(devicePixelRatio,2);c.width=c.clientWidth*d;c.height=c.clientHeight*d;draw()}).observe(c)
+function loop(now){if(!playing)return;if(now-last>32){t+=Math.min(.06,(now-last)/1000);last=now;draw()}requestAnimationFrame(loop)}
+if(playing)requestAnimationFrame(loop)
+$('#motion').onclick=()=>{playing=!playing;controls();if(playing)requestAnimationFrame(loop)}
+c.onpointerdown=e=>{drag=e.clientX;c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(drag!==null){offset+=(e.clientX-drag)*.012;drag=e.clientX;draw()}}
+c.onlostpointercapture=()=>drag=null
+let profile='aguiarsaas',repos=[],state='loading',seq=0
+const dialog=$('dialog')
+$('#connect').onclick=()=>{dialog.showModal();$('#user').select()}
+$('#close').onclick=()=>dialog.close()
+$('form').onsubmit=e=>{e.preventDefault();dialog.close();load($('#user').value)}
+$('#reset').onclick=()=>{dialog.close();load('aguiarsaas')}
+async function load(name){
+ let id=++seq;profile=name;$('#user').value=name;state='loading';repos=[];render()
+ try{
+ let res=await fetch('https://api.github.com/users/'+encodeURIComponent(name)+'/repos?sort=updated&per_page=100',{signal:AbortSignal.timeout(9000)})
+ if(id!==seq)return
+ if(!res.ok){state=res.status===404?'missing':'error'}else{
+ let data=await res.json();if(id!==seq)return
+ repos=data;state='ok'}
+ }catch{if(id!==seq)return;state='error'}
+ render()
+}
+function render(){
+ document.documentElement.lang=en?'en':'pt-BR'
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=el.dataset.t.split('|')[+en])
+ $('#lang').textContent=en?'PT':'EN';controls()
+ $('#hint').textContent=tr('ARRASTE PARA GIRAR','DRAG TO ROTATE')
+ $('#account').textContent='GitHub / @'+profile
+ let s=$('#status'),grid=$('#grid');grid.replaceChildren()
+ s.textContent=({loading:tr('Conectando…','Connecting…'),missing:tr('Perfil não encontrado.','Profile not found.'),error:tr('GitHub indisponível ou limite de consultas atingido.','GitHub unavailable or request limit reached.'),ok:repos.length?tr('Exibindo ','Showing ')+repos.length+tr(' repositórios · até 100 recentes',' repositories · up to 100 latest'):tr('Nenhum repositório público.','No public repositories.')})[state]
+ if(state==='error'){let b=document.createElement('button');b.textContent=tr('Tentar novamente','Retry');b.onclick=()=>load(profile);s.append(' ',b)}
+ let list=[...repos],mode=$('#sort').selectedIndex
+ if(mode===1)list.sort((a,b)=>b.stargazers_count-a.stargazers_count)
+ if(mode===2)list.sort((a,b)=>a.name.localeCompare(b.name))
+ if(state==='error'&&profile==='aguiarsaas')list=[{name:'acai-kimania'}]
+ list.forEach((r,i)=>{
+ let a=document.createElement('a');a.className='card';a.target='_blank';a.rel='noopener';a.href='https://github.com/'+profile+'/'+encodeURIComponent(r.name);a.style.animationDelay=Math.min(i,8)*.055+'s'
+ a.innerHTML='<div class="bar"><small></small><i>↗</i></div><strong></strong><p></p><span></span>'
+ a.querySelector('small').textContent=(r.language||'GitHub')+(r.fork?' / Fork':'')
+ a.querySelector('strong').textContent=r.name
+ a.querySelector('p').textContent=r.description||(r.name==='acai-kimania'&&profile==='aguiarsaas'?tr('Cardápio digital, atendimento pelo WhatsApp e painel para acompanhar pedidos.','Digital menu, WhatsApp ordering and an order dashboard.'):tr('Ver projeto no GitHub','View project on GitHub'))
+ a.querySelector('span').textContent=r.updated_at?'☆ '+r.stargazers_count+'   ·   '+new Date(r.updated_at).toLocaleDateString(en?'en-US':'pt-BR'):tr('Link salvo · sem sincronização','Saved link · offline')
+ grid.append(a)
+ })
+}
+$('#lang').onclick=()=>{en=!en;render()}
+$('#sort').onchange=render
+load(profile)
+</script></html>
